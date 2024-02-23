@@ -32,3 +32,41 @@ When an input line is executed, no other lines are executed until the next tick.
 
 ## Commands
 A [[command]] instructs TAMacro to do something other than simulate a player input.
+
+## Infinite loops
+It is possible to create two types of infinite loops in TAMacro.
+
+### Infinite input loop
+If a macro prevents exiting (by having a logical loop)
+but does not prevent ticking (by having inputs in that logical loop),
+it runs an *infinite input loop*.
+The following is an example of an infinite input loop:
+
+    /NAME: infinite input loop
+    >label 1
+    R
+    >goto 1 unless scug above 10
+    >goto 1 unless scug below 11
+    J
+
+The two `goto` commands cover every possible circumstance, so the macro never reaches the `J` line.
+It repeatedly sends the `R` input until interrupted.
+
+Infinite input loops can be broken by pressing the interrupt key (`F2` by default).
+
+### Infinite instruction loop
+If a macro prevents exiting *and* ticking (by having no inputs in a logical loop),
+it runs an *infinite instruction loop*.
+The following is an example of an infinite instruction loop:
+
+    /NAME: infinite instruction loop
+    >label 1
+    >goto 1 unless scug above 10
+    >goto 1 unless scug below 11
+    J
+
+Because this loop contains no input lines, it never sends an input to the game.
+If unchecked, this would cause Rain World to freeze.
+
+By default, a macro can only run 100 [[primitive instruction]] without sending an input to the game.
+After the 100th primitive instruction, the macro is automatically terminated to avoid freezing Rain World.
