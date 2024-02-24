@@ -20,15 +20,35 @@ Leading and trailing spaces are ignored, meaning that indentation has no impact 
 
 ## Inputs
 An input line instructs TAMacro to simulate a player input.
-Each input line looks like <code>*INPUTS*</code> or <code>*INPUTS*~*duration*</code>.
+Each input line looks like <code>*INPUTS*~*duration*</code>.
 - <code>*INPUTS*</code> is any combination of the letters `LRUDFBJGT`.  Except for `FB`, each correspond to the appropriate digital input.
   - Note that `R` overwrites `L` and `U` overwrites `D`.  The `Player` object cannot receive simultaneous opposing cardinal directions; such an input sent to the game results in both cancelling out.
   - `F` and `B` correspond to `forward` and `backward` relative to the horizontal direction Slugcat was facing when the macro started executing.
-  - Omitting <code>*INPUTS*</code> sends a neutral input.
+  - Omitting <code>*INPUTS*</code> sends a neutral input.  For example, `~10` sends neutral input for 10 ticks.
 - <code>*duration*</code> is the number of ticks to hold the input.  If omitted, the input is held for 1 tick.
   - If <code>*INPUTS*</code> is omitted for a neutral input, <code>*duration*</code> must be specified.  A 1-tick neutral input looks like `~1`.
 
 When an input line is executed, no other lines are executed until the next tick.
+
+### Button presses
+The state of `JUMP`, `GRAB`, and `THROW` on a given tick is a boolean; each is either pressed or not pressed on that tick.
+There is no distinction between an input that was just pressed this tick and an input that was held from a previous tick.
+Rain World decides whether a button was just pressed by comparing the current tick to the previous tick.
+As such, it is not possible to "press" any button more than once per 2 ticks (20 times per second).
+
+### Simultaneous opposing cardinal directions (SOCD)
+If both `LEFT` and `RIGHT` are sent to Rain World at the same time, the `Player` object receives an input package with `x=0`.
+This means that there is no distinction between both inputs being pressed and neither input being pressed.
+Rain World is therefore an *SOCD-neutral* game.
+This is as opposed to a *SOCD-last priority* game, which receives whichever of the two inputs was pressed later as long as both are held.
+
+Specialized software or hardware can add a layer that intercepts player input and behaves as as an *SOCD scrubber*.
+This makes it possible to effectively override the SOCD rule that a game follows internally.
+With an SOCD scrubber set to last priority, pressing both `LEFT` and `RIGHT` will send only the later input of the two to Rain World,
+as if the earlier input is not held at all.
+
+Because SOCD scrubbers are a layer between a player's input and a target application, they have no effect on TAMacro,
+whose inputs originate from the application itself.
 
 ## Commands
 A [[command]] instructs TAMacro to do something other than simulate a player input.
