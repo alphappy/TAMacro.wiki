@@ -5,8 +5,7 @@ Following is an example of a [[cookbook]].
 //AUTHOR: alphappy
 /NAME: CRAWLTURNFLY
 U~5
-DR
-~10
+DR~20
 L~7
 R~4
 >label 1
