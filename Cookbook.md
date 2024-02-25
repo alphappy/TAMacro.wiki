@@ -4,6 +4,7 @@ A **cookbook** is a file containing [[macros|macro]].
 Cookbooks must have the extension `.tmc` and be placed in the mod configs folder for TAMacro to read them.
 On a Windows 10 system, this is usually `%appdata%/../LocalLow/Videocult/Rain World/ModConfigs/TAMacro/`.
 They may be placed in subfolders within this folder as well.
+When TAMacro starts up, it will print the exact location of this folder (search for `[TAMacro]  Ensuring main cookbook ready:`).
 
 ## Syntax
 ### Cookbook metadata
