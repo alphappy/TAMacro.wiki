@@ -1,6 +1,6 @@
-Following is a list of known issues with TAMacro v0.5.0.x.
+Following is a list of known issues with TAMacro v0.6.0.3.
 - ⚠ <u>**Exiting Arena while the most recently run macro was one that got terminated for running too many instructions causes the game to freeze.**</u>
 - A macro being called by itself through `>execute` - even indirectly, as in `A` calling `B` calling `A` - will reset its own state; the two different calls to `A` are not unique instances.
 - The display panel text doesn't look great.
 - The display panel resets when the simulation is restarted, even if macros are still loaded.
-- `DisplayPanel.Update()` frequently raises an `ArgumentOutOfRangeException`.
+- `DisplayPanel.Update()` frequently raises an `ArgumentOutOfRangeException`.  It doesn't seem to cause any actual issues, but it does generate an `exceptionLog.txt`.
