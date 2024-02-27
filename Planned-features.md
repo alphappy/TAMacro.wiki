@@ -11,6 +11,7 @@ Following is a list of all currently planned features.
   - [x] when scug is holding an object
   - [ ] when scug collides with a creature
 - [ ] Expose an API for creating custom commands.
-- [ ] Support recording macros in real-time.
+- [x] Support recording macros in real-time.
+  - [ ] Support recording room transitions for easier splitting of larger macros.
 - [ ] Support fastroll.
 - [ ] Support analog input.
