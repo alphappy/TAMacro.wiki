@@ -3,7 +3,7 @@ TAMacro supports a limited set of **commands**, which are any lines in a macro t
 Commands are always prefixed with `>`.
 
 ## `execute`
-*New in v0.5.0.0.*
+*New in v0.5.0.*
 Immediately begin executing another macro.
 
 The currently running macro (the *caller*) pauses while the new macro (the *callee*) runs.
