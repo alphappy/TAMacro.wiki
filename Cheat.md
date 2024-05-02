@@ -1,0 +1,22 @@
+TAMacro supports a limited set of **cheats** primarily intended for quickly setting initial conditions for a macro.
+
+Cheats are always prefixed with `!`.
+
+## `warp`
+*New in v0.7.2.*
+Warp Slugcat to a specified position.
+
+`!warp` runs an infinite input loop until the warp completes.
+The input sent each tick is whatever input immediately precedes the warp; if `!warp` is the very first command, that input is neutral.
+
+The moment after the warp completes, Slugcat's position is `SuperHardSet`, which places both body chunks in the same location.
+It may be desirable to allow for some time (20 ticks or more) for the chunks to separate and reach an equilibrium.
+
+Warping does not affect other parts of Slugcat's state, such as velocity, animation, or body mode.
+
+A `!warp` command looks like <code>!warp *room* *x* *y*</code> or <code>!warp *x* *y*</code>.
+- <code>*room*</code> is the case-sensitive name of the room to warp to.  If specified, [Warp Menu](https://steamcommunity.com/sharedfiles/filedetails/?id=2920446893) must be enabled.  If unspecified, Slugcat is warped to the current room.
+  - ⚠ If the room is invalid, the simulation freezes.  Pausing and warping manually unfreezes the simulation.
+- <code>*x*</code> and <code>*y*</code> are the coordinates to warp to (specifically, the point to <code>SuperHardSetPosition</code> to).
+
+`>warp 200 300` would warp Slugcat to 200 units right and 300 units above (10 tiles right and 15 tiles above) the current room's origin.
