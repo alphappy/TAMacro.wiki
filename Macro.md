@@ -52,6 +52,8 @@ whose inputs originate from the application itself.
 
 ## Commands
 A [[command]] instructs TAMacro to do something other than simulate a player input.
+Most commands act as flow control, altering the order that macro instructions are executed in.
+Some commands are classified instead as [[cheats|cheat]].
 
 ## Infinite loops
 It is possible to create two types of infinite loops in TAMacro.
