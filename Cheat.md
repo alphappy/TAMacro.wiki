@@ -24,6 +24,7 @@ Warp Slugcat to a specified position.
 
 `warp` runs an infinite input loop until the warp completes.
 The input sent each tick is whatever input immediately precedes the warp; if `!warp` is the very first command, that input is neutral.
+This input is sent at least once, even when warping within the same room.
 
 The moment after the warp completes, Slugcat's position is `SuperHardSet`, which places both body chunks in the same location.
 It may be desirable to allow for some time (20 ticks or more) for the chunks to separate and reach an equilibrium.
