@@ -1,6 +1,6 @@
-TAMacro supports a limited set of **commands**, which are any lines in a macro that are not inputs.
+TAMacro supports a limited set of **commands** which change the order in which inputs are processed.
 
-Commands are always prefixed with `>`.
+Flow control commands are always prefixed with `>` (in contrast to [[cheat]] commands).
 
 ## `execute`
 *New in v0.5.0.*
