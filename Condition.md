@@ -20,7 +20,7 @@ This checks `Player.DangerPos`.
 
 A `scug located` condition looks like <code>scug located *direction* *threshold*</code>.
 - <code>*direction*</code> must be `left of`, `right of`, `below`, or `above`.
-- <code>*threshold*</code> must be a decimal number representing a position relative to the room's origin in tiles.  The origin is usually near the bottom-left corner of the room.
+- <code>*threshold*</code> must be a decimal number representing a position relative to the room's origin in units (not tiles).  The origin is usually near the bottom-left corner of the room.
 
 ## `scug touch`
 This condition is true if Slugcat is contacting certain geometry.
