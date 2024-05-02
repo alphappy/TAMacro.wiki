@@ -7,8 +7,10 @@ Cheats are always prefixed with `!`.
 Spontaneously get an item.
 
 `get` creates an item out of thin air.
-Slugcat automatically grabs it as normal (to their right hand if it is free and their left hand if not).
-If Slugcat cannot hold another item, the created item falls to the floor.
+Slugcat automatically grabs it as if `GRAB` was pressed
+(i.e., it goes to their right hand before the left hand if possible, and otherwise just drops to the floor),
+although it does not actually send a `GRAB` input,
+nor does it tick.
 
 Not all item types have been tested with `get`.
 
