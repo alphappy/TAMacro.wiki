@@ -67,8 +67,8 @@ The following is an example of an infinite input loop:
     /NAME: infinite input loop
     >label 1
     R
-    >goto 1 unless scug above 10
-    >goto 1 unless scug below 11
+    >goto 1 unless scug located above 10
+    >goto 1 unless scug located below 11
     J
 
 The two `goto` commands cover every possible circumstance, so the macro never reaches the `J` line.
@@ -83,12 +83,13 @@ The following is an example of an infinite instruction loop:
 
     /NAME: infinite instruction loop
     >label 1
-    >goto 1 unless scug above 10
-    >goto 1 unless scug below 11
+    >goto 1 unless scug located above 10
+    >goto 1 unless scug located below 11
     J
 
 Because this loop contains no input lines, it never sends an input to the game.
 If unchecked, this would cause Rain World to freeze.
 
-By default, a macro can only run 100 [[primitive instruction]] without sending an input to the game.
-After the 100th primitive instruction, the macro is automatically terminated to avoid freezing Rain World.
+<s>By default, a macro can only run 100 [[primitive instructions|primitive instruction]] without sending an input to the game.
+After the 100th primitive instruction, the macro is automatically terminated to avoid freezing Rain World.</s>
+⚠ **<u>As of v0.8.3.29, a bug causes this crash prevention to fail.</u>** The Rain World application freezes upon executing an infinite instruction loop.
