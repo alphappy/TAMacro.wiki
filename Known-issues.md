@@ -9,3 +9,4 @@ If you find any issues not already documented, ping or DM me on Discord (@alphap
 ### Performance issues
 - ⚠ <u>**`!warp`ing to another room sometimes causes bellyglitch (where Slugcat's torso becomes invisible).**</u>
 - A macro being called by itself through `>execute` - even indirectly, as in `A` calling `B` calling `A` - will reset its own state; the two different calls to `A` do not invoke unique instances of `A`.
+- If Rain World does the thing where it switches to a different resolution while booting up in fullscreen, TAMacro's interface doesn't see where the cursor actually is.  Changing the window mode to windowed then back to fullscreen resolves this.
