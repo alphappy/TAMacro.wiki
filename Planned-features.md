@@ -11,9 +11,10 @@ Following is a list of all currently planned features.
 - [x] Support recording macros in real-time.
   - [ ] Support recording room transitions for easier splitting of larger macros.
 - [ ] Support fastroll.
+- [ ] Hard-warp which affects all parts of Slugcat's state for easier control over initial conditions.
 
 ## Secondary planned features
-- [ ] Allow rebinding controls.
+- [x] Allow rebinding controls.
 - [ ] Allow configuration of display panel's appearance.
 - [ ] Allow interfering with a macro during execution with manual inputs.  Currently, player input is disabled entirely during macro execution.
 - [ ] Expose an API for creating custom commands.
