@@ -15,9 +15,14 @@ Executing a macro that has already been called without finishing will *not* pres
 that is, macros are static and do not have multiple instances.
 
 An `execute` command looks like <code>>execute *macro*</code>.
-- <code>*macro*</code> is the absolute path and name of a macro.  The name is case-sensitive.
+- <code>*macro*</code> is the name of another macro, including path.  The name is case-sensitive.  Starting with v0.8.5, this path must be Unix-style and may be a relative path.
 
-`>execute foo/bar/baz` would execute the macro named `baz` from the cookbook at `ModConfigs/TAMacro/foo/bar.tmc`.
+### Examples
+- Prior to v0.8.5, `>execute foo/bar/baz` would execute the macro named `baz` from the cookbook at `ModConfigs/TAMacro/foo/bar.tmc`.
+- Starting with v0.8.5, when run from a macro in `ModConfigs/TAMacro/pebbles/SU/main.tmc`:
+  - `>execute start` would execute the macro named `start` in `ModConfigs/TAMacro/pebbles/SU/main.tmc`.
+  - `>execute ../A25/itemless` would execute the macro named `itemless` in `ModConfigs/TAMacro/pebbles/SU/A25.tmc`.
+  - `>execute ../../HI/main/start` would execute the macro named `start` in `ModConfigs/TAMacro/pebbles/HI/main.tmc`.
 
 ## `goto`
 The `goto` command tests some condition and then potentially jumps to a label.
