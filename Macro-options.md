@@ -12,6 +12,7 @@ by preceding them with `\\` before any macros are declared.
 This has the same effect as specifying the option for each macro individually.
 
 ## `PLAYER_INTERFERENCE`
+_New in v0.8.7.2._
 If the player's input is not neutral while a macro is running,
 the value of `PLAYER_INTERFERENCE` determines what happens:
 - `block`:  _Default._  Macro continues to run and player input is completely ignored.
