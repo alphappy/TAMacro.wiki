@@ -1,14 +1,14 @@
 It is possible to alter the behavior of a macro with certain options.
 
 ## Overview
-After a macro is declared with `\NAME:`, any following lines that also start with `\` set macro options.
-An example of a macro option specification is `\PLAYER_INTERFERENCE: overwrite`.
+After a macro is declared with `/NAME:`, any following lines that also start with `/` set macro options.
+An example of a macro option specification is `/PLAYER_INTERFERENCE: overwrite`.
 
 All macro options are optional.
 For that reason, every option has an explicitly-defined default.
 
 Macro options may also be set on a per-cookbook (rather than per-macro) basis
-by preceding them with `\\` before any macros are declared.
+by preceding them with `//` before any macros are declared.
 This has the same effect as specifying the option for each macro individually.
 
 ## `PLAYER_INTERFERENCE`
