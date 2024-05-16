@@ -21,12 +21,16 @@ Leading and trailing spaces are ignored, meaning that indentation has no impact 
 ## Inputs
 An input line instructs TAMacro to simulate a player input.
 Each input line looks like <code>*INPUTS*~*duration*</code>.
-- <code>*INPUTS*</code> is any combination of the letters `LRUDFBJGT`.  Except for `FB`, each correspond to the appropriate digital input.
-  - Note that `R` overwrites `L` and `U` overwrites `D`.  The `Player` object cannot receive simultaneous opposing cardinal directions; such an input sent to the game results in both cancelling out.
-  - `F` and `B` correspond to `forward` and `backward` relative to the horizontal direction Slugcat was facing when the macro started executing.
-  - Omitting <code>*INPUTS*</code> sends a neutral input.  For example, `~10` sends neutral input for 10 ticks.
+- <code>*INPUTS*</code> is any combination of the letters `LRUDdFBJGT`.
+  - `L`, `R`, `U`, and `D` indicate digital directional inputs.  Each also sends an analog input at 100%.
+  - `J`, `G`, `T` indicate the `JUMP`, `GRAB`, and `THROW` inputs, respectively.  Each is strictly boolean.
+  - `d` indicates a [fastroll](https://steamcommunity.com/sharedfiles/filedetails/?id=2954863557) input - analog down at 6% but not digital down.
+  - `F` and `B` indicate `forward` and `backward` relative to the horizontal direction Slugcat was facing when the macro started executing.
 - <code>*duration*</code> is the number of ticks to hold the input.  If omitted, the input is held for 1 tick.
-  - If <code>*INPUTS*</code> is omitted for a neutral input, <code>*duration*</code> must be specified.  A 1-tick neutral input looks like `~1`.
+
+An example of an input line is `LDJ~3` (which starts a slide if standing).
+To indicate a neutral input, omit <code>*INPUTS*</code>; for example, `~1` is a single tick of neutral input.
+If the input is not neutral, then <code>*duration*</code> can be omitted to indicate a 1-tick input.
 
 When an input line is executed, no other lines are executed until the next tick.
 
@@ -49,6 +53,12 @@ as if the earlier input is not held at all.
 
 Because SOCD scrubbers are a layer between a player's input and a target application, they have no effect on TAMacro,
 whose inputs originate from the application itself.
+
+## Comments
+A macro may contain comments prefixed by `#`.
+`#` must be the first character; comments cannot be affixed to the end of other lines.
+Comment lines have no impact on the macro's functionality,
+though they appear on the in-game display panel.
 
 ## Commands
 A [[command]] instructs TAMacro to do something other than simulate a player input.
