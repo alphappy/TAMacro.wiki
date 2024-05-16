@@ -3,18 +3,19 @@ A **macro** defines a set of instructions for TAMacro to follow to simulate play
 The syntax for macros is covered here.
 The syntax for the cookbook which contains the macros is covered [[on that page|cookbook]].
 
-## Metadata
-A macro must start with *metadata*.
-Each line of metadata looks like <code>/*PROPERTY*: *value*</code> (note one slash instead of the two slashes for cookbook metadata).
+## Definition
+A macro *must* start with a name, which looks like <code>/NAME: *macro name*</code>.
+Names are case-sensitive and must be unique within the cookbook.
 
-Right now, the only required metadata is `NAME`.
-Each macro must have unique name, and names are case-sensitive.
+What follows the name are any combination of the following:
+- Lines that start with `/` to specify [[macro options]].
+- Lines that start with `>` to specify [[commands|command]].
+- Lines that start with `!` to specify [[cheats|cheat]].
+- Lines that start with `#` to specify comments that will appear on the in-game display panel.
+- Lines that start with `# #` to specify comments that will *not* appear in-game.
+- Lines that specify inputs (described in the next section).
 
-## Body
-After the metadata is the *body* of the macro.
-The body consists of any number of valid *inputs*, *commands*, and *comments*.
-
-All lines are case-sensitive.
+Everything is case-sensitive.
 Leading and trailing spaces are ignored, meaning that indentation has no impact on the function of a macro
 (though it will change its appearance on the display panel).
 
@@ -54,17 +55,6 @@ as if the earlier input is not held at all.
 
 Because SOCD scrubbers are a layer between a player's input and a target application, they have no effect on TAMacro,
 whose inputs originate from the application itself.
-
-## Comments
-A macro may contain comments prefixed by `#`.
-`#` must be the first character; comments cannot be affixed to the end of other lines.
-Comment lines have no impact on the macro's functionality,
-though they appear on the in-game display panel.
-
-## Commands
-A [[command]] instructs TAMacro to do something other than simulate a player input.
-Most commands act as flow control, altering the order that macro instructions are executed in.
-Some commands are classified instead as [[cheats|cheat]].
 
 ## Infinite loops
 It is possible to create two types of infinite loops in TAMacro.
