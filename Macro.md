@@ -12,7 +12,7 @@ Each macro must have unique name, and names are case-sensitive.
 
 ## Body
 After the metadata is the *body* of the macro.
-The body consists of any number of valid *inputs* and *commands*.
+The body consists of any number of valid *inputs*, *commands*, and *comments*.
 
 All lines are case-sensitive.
 Leading and trailing spaces are ignored, meaning that indentation has no impact on the function of a macro
@@ -30,7 +30,8 @@ Each input line looks like <code>*INPUTS*~*duration*</code>.
 
 An example of an input line is `LDJ~3` (which starts a slide if standing).
 To indicate a neutral input, omit <code>*INPUTS*</code>; for example, `~1` is a single tick of neutral input.
-If the input is not neutral, then <code>*duration*</code> can be omitted to indicate a 1-tick input.
+If the input is not neutral, then <code>~*duration*</code> can be omitted to indicate a 1-tick input (e.g., `LDJ`).
+The separator tilde (`~`) may also be replaced with a backtick (<code>\`</code>) or dash (`-`).
 
 When an input line is executed, no other lines are executed until the next tick.
 
