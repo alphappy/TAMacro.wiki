@@ -18,6 +18,25 @@ A `get` command looks like <code>!get *item*</code>.
 * <code>*item*</code> is the case-sensitive `value` of an `AbstractObjectType` (such as `Rock` or `Spear`).
   * `ExplosiveSpear` is handled specially.
 
+## `scugstate`
+*New in v0.9.0.*
+Set Slugcat's physical state variables.
+
+`scugstate` instantly sets most of Slugcat's state variables.
+This includes things like `jumpBoost`, `ledgeGrabCounter`, `slowMovementStun`, and `canJump`.
+
+Importantly, `scugstate` does not directly save any reference-type fields (except those which inherit `ExtEnum`).
+This means it does not set such things as `grasps`, `room`, `objectInStomach`, or `redsIllness`.
+
+`scugstate` commands are generated automatically when recording a macro.
+This may disabled in the Remix settings.
+
+A `scugstate` command looks like <code>!scugstate *fullstate*</code>.
+- <code>*fullstate*</code> is a `;`-separated list of every supported state variable following a version specification such as `1_`.
+
+`scugstate` sets all fields of the `Player self`, `self.bodyChunks[0]`, `self.bodyChunks[1]`, and `self.bodyChunkConnections[0]` that have any of the following types: `bool`, `int`, `float`, `float[]`, `string`, `Vector2`, `Vector2?`, `IntVector2`, `IntVector2?`, `Player.InputPackage`, `Player.InputPackage[]`, `Player.AnimationIndex`, `Player.BodyModeIndex`, `PhysicalObject.BodyChunkConnection.Type`.
+`scugstate` does not set properties, though it does set property backing fields.
+
 ## `warp`
 *New in v0.7.2.*
 Warp Slugcat to a specified position.
