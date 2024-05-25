@@ -44,3 +44,16 @@ A `label` command looks like <code>>label *name*</code>.
 - <code>*name*</code> must be an alphanumeric string without spaces that names the label. Label names are case-sensitive and must be unique.
 
 `>label 2` would set a label with the name `2`.
+
+## `refpoint`
+_New in v0.9.2._
+Set Slugcat's current position as the reference point for measuring maximum displacement during macro execution.
+
+The position used is the center of Slugcat's lower chunk.
+The maximum absolute displacement in `x` and `y` are tracked separately and displayed on the control panel in units.
+
+Displacement ceases to be updated once the macro is finished executing;
+if there is some freefall time at the end of the macro that should be measured,
+add neutral inputs to the end of the macro (perhaps repeated by a [[condition]] such as `unless scug touch floor`).
+
+A `refpoint` command looks like `>refpoint`; it has no arguments.
