@@ -1,6 +1,14 @@
 **Conditions** are tested by the `goto` [[command]] for code flow control.
 For instance, `>goto 1 if scug touch wall` jumps to label `1` only if Slugcat touches a wall.
 
+## `scug animation`
+This condition is true if Slugcat is currently in the given animation.
+This checks `Player.animation.value`.
+
+A `scug animation` condition looks like <code>scug animation *value*</code>.
+- <code>*value*</code> must be the `value` of an `AnimationIndex`. It may be one of the following (case-sensitive):
+  - `None`, `CrawlTurn`, `StandUp`, `DownOnFours`, `LedgeCrawl`, `LedgeGrab`, `HangFromBeam`, `GetUpOnBeam`, `StandOnBeam`, `ClimbOnBeam`, `GetUpToBeamTip`, `HangUnderVerticalBeam`, `BeamTip`, `CorridorTurn`, `SurfaceSwim`, `DeepSwim`, `Roll`, `Flip`, `RocketJump`, `BellySlide`, `AntlerClimb`, `GrapplingSwing`, `ZeroGSwim`, `ZeroGPoleGrab`, `VineGrab`, `Dead`.
+
 ## `scug hold`
 This condition is true if Slugcat is holding an object of the given type in a particular hand.
 This checks `Player.grasps`.
