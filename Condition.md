@@ -2,6 +2,7 @@
 For instance, `>goto 1 if scug touch wall` jumps to label `1` only if Slugcat touches a wall.
 
 ## `scug animation`
+*Upcoming feature.*
 This condition is true if Slugcat is currently in the given animation.
 This checks `Player.animation.value`.
 
