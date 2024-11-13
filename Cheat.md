@@ -37,6 +37,33 @@ A `scugstate` command looks like <code>!scugstate *fullstate*</code>.
 `scugstate` sets all fields of the `Player self`, `self.bodyChunks[0]`, `self.bodyChunks[1]`, and `self.bodyChunkConnections[0]` that have any of the following types: `bool`, `int`, `float`, `float[]`, `string`, `Vector2`, `Vector2?`, `IntVector2`, `IntVector2?`, `Player.InputPackage`, `Player.InputPackage[]`, `Player.AnimationIndex`, `Player.BodyModeIndex`, `PhysicalObject.BodyChunkConnection.Type`.
 `scugstate` does not set properties, though it does set property backing fields.
 
+## `state`
+*New in v0.9.5.*
+Set a single part (field) of Slugcat's state.
+
+A `state` command looks like <code>!state *object* *field* *value*</code>.
+- <code>*object*</code> is the object to be acted upon.
+It must be one of `player`, `bc0`, `bc1`, or `bcc`,
+for `Player`, `Player.bodyChunks[0]`, `Player.bodyChunks[1]`, and `Player.bodyChunkConnections[0]`, respectively.
+- <code>*field*</code> is the name of the field to be changed.  The name must be exact.
+- <code>*value*</code> is a string representation of the value to set the field to.
+The format this must follow depends on the type of the targeted field.
+  - For `bool` fields, it must be either `true` or `false`.
+  - For `int` fields, it must be a 32-bit signed integer (e.g., `123`).
+  - For `float` fields, it must be a `float.Parse`able representation of a 32-bit float (e.g., `-22.222`).
+  - For `string` fields, <code>*value*</code> is used literally.
+  - For `Vector2`, `Vector2?`, `IntVector2`, and `IntVector2?` fields, the components must be separated by a pipe `|` (e.g., `1.2|1.2`).
+  - For `InputPackage` fields, it must look like `x|y|jmp|thrw|pckp|mp|gamePad|crouchToggle|analogueDir|downDiagonal`.
+`x`, `y`, and `downDiagonal` are `int`s, `analogueDir` is a `float[2]`, and everything else is a `bool`
+(e.g., `-1|0|true|false|false|false|false|false|-0.9,0|false`).
+  - For `AnimationIndex`, `BodyModeIndex`, and `BodyChunkConnection.Type` fields,
+it must be the `value` to use as a string (e.g., `Roll`, `Default`, or `Normal`).
+  - For array fields, such as `float[]`, the elements must be separated by a comma `,` (e.g., `1.2,1.2`).
+
+This encompasses all fields which `!scugstate` serializes.  No other field is supported.
+
+If any value should be set to `null`, it must be written `<NULL>`.
+
 ## `warp`
 *New in v0.7.2.*
 Warp Slugcat to a specified position.
